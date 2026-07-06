@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☠️ LOCKED BY HAMZY</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { background: #000; }
+            50% { background: #0a0000; }
+        }
+
+        @keyframes shakeIntense {
+            0%, 100% { transform: translate(0) rotate(0deg); }
+            10% { transform: translate(-8px, 6px) rotate(-1deg); }
+            20% { transform: translate(8px, -6px) rotate(1deg); }
+            30% { transform: translate(-6px, 8px) rotate(-1deg); }
+            40% { transform: translate(6px, -8px) rotate(1deg); }
+            50% { transform: translate(-8px, -6px) rotate(-1deg); }
+            60% { transform: translate(8px, 6px) rotate(1deg); }
+            70% { transform: translate(-6px, -8px) rotate(-1deg); }
+            80% { transform: translate(6px, 8px) rotate(1deg); }
+            90% { transform: translate(-8px, 6px) rotate(-1deg); }
+            100% { transform: translate(0) rotate(0deg); }
+        }
+
+        @keyframes glitchEffect {
+            0%, 100% { opacity: 1; transform: translate(0); }
+            2% { opacity: 0.2; transform: translate(-10px, 5px); }
+            4% { opacity: 1; transform: translate(10px, -5px); }
+            6% { opacity: 0.3; transform: translate(-5px, 10px); }
+            8% { opacity: 1; transform: translate(5px, -10px); }
+            10% { opacity: 1; transform: translate(0); }
+        }
+
+        @keyframes flickerFast {
+            0%, 100% { opacity: 1; }
+            1% { opacity: 0.1; }
+            2% { opacity: 1; }
+            3% { opacity: 0.3; }
+            4% { opacity: 1; }
+            5% { opacity: 0.1; }
+            6% { opacity: 1; }
+            50% { opacity: 0.9; }
+            51% { opacity: 0.2; }
+            52% { opacity: 1; }
+        }
+
+        @keyframes scanlineMove {
+            0% { transform: translateY(-100%) rotate(2deg); }
+            100% { transform: translateY(100%) rotate(2deg); }
+        }
+
+        @keyframes matrixFall {
+            0% { opacity: 0; transform: translateY(-100px); }
+            5% { opacity: 1; }
+            95% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(100vh); }
+        }
+
+        @keyframes textGlitch {
+            0%, 100% { transform: skew(0deg); }
+            20% { transform: skew(2deg); }
+            40% { transform: skew(-2deg); }
+            60% { transform: skew(1deg); }
+            80% { transform: skew(-1deg); }
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.4) rotate(-10deg); }
+            75% { transform: scale(1.4) rotate(10deg); }
+        }
+
+        @keyframes soundWave {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 0.3; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        @keyframes progressGradient {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(250px) scale(0.8); opacity: 0; }
+            to { transform: translateX(0) scale(1); opacity: 1; }
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #0f0;
+            height: 100vh;
+            overflow: hidden;
+            animation: bgPulse 2s infinite;
+            user-select: none;
+            cursor: none;
+        }
+
+        /* Matrix Rain */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.25;
+        }
+
+        .matrix-col {
+            display: inline-block;
+            font-size: 12px;
+            line-height: 1.1;
+            color: #0f0;
+            text-shadow: 0 0 3px #0f0;
+            animation: matrixFall 4s linear infinite;
+            writing-mode: vertical-rl;
+            margin: 0 8px;
+        }
+
+        /* Overlay Effects */
+        .glitch-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 3px,
+                rgba(255, 0, 0, 0.05) 3px,
+                rgba(255, 0, 0, 0.05) 6px
+            );
+            pointer-events: none;
+            z-index: 999;
+            animation: flickerFast 0.3s infinite;
+        }
+
+        .scanline-overlay {
+            position: fixed;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(0, 255, 0, 0.08) 50%,
+                transparent 100%
+            );
+            animation: scanlineMove 3s linear infinite;
+            pointer-events: none;
+            z-index: 998;
+        }
+
+        /* Sound Visualizer */
+        .sound-visualizer {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 4px;
+            z-index: 50;
+            opacity: 0.5;
+            height: 40px;
+            align-items: flex-end;
+        }
+
+        .sound-bar {
+            width: 4px;
+            background: linear-gradient(to top, #ff0000, #ff6600);
+            border-radius: 2px;
+            transition: height 0.1s;
+            animation: soundWave 0.5s infinite alternate;
+        }
+
+        /* Main Screen */
+        .screen {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1;
+        }
+
+        .warning-icon {
+            font-size: 80px;
+            margin-bottom: 10px;
+            animation: iconPulse 1s ease-in-out infinite;
+            text-shadow: 0 0 60px #ff0000;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #ff0000;
+            text-shadow: 
+                0 0 20px #ff0000,
+                0 0 40px #ff0000,
+                0 0 80px #ff0000;
+            animation: textGlitch 0.3s infinite;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .phase-title {
+            font-size: 1.3rem;
+            color: #ff6600;
+            text-shadow: 0 0 20px #ff6600;
+            animation: flickerFast 0.5s infinite;
+            margin-bottom: 15px;
+            padding: 5px 20px;
+            border: 2px solid #ff6600;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .message-box {
+            background: rgba(0, 0, 0, 0.85);
+            border: 2px solid #ff0000;
+            padding: 15px 25px;
+            max-width: 600px;
+            margin: 10px 0;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.2);
+            width: 90%;
+        }
+
+        .message {
+            font-size: 1rem;
+            text-align: center;
+            line-height: 1.8;
+            color: #ff4444;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .progress-container {
+            width: 90%;
+            max-width: 500px;
+            background: #0a0a0a;
+            border: 2px solid #ff0000;
+            padding: 3px;
+            margin: 15px 0;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.15);
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 25px;
+            background: linear-gradient(90deg, #ff0000, #ff3300, #ff0000);
+            background-size: 200% 100%;
+            animation: progressGradient 2s linear infinite;
+            position: relative;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 1rem;
+            color: #ff0000;
+            text-shadow: 0 0 10px #ff0000;
+            margin-top: 5px;
+            font-weight: bold;
+            animation: flickerFast 0.5s infinite;
+        }
+
+        .phase-indicators {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .phase-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            transition: all 0.5s;
+        }
+
+        .phase-dot.active {
+            background: #ff0000;
+            border-color: #ff0000;
+            box-shadow: 0 0 20px #ff0000;
+            animation: iconPulse 0.5s infinite;
+        }
+
+        .phase-dot.completed {
+            background: #ff6600;
+            border-color: #ff6600;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+            animation: iconPulse 1s infinite;
+        }
+
+        .btn-danger:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 60px rgba(255, 0, 0, 0.6);
+        }
+
+        .btn-safe {
+            background: #1a1a1a;
+            color: #333;
+            cursor: not-allowed;
+            border: 2px solid #333;
+        }
+
+        .btn-sound {
+            background: #1a1a1a;
+            color: #ff0000;
+            border: 2px solid #ff0000;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+        }
+
+        .btn-sound:hover {
+            background: #ff0000;
+            color: #000;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #0a0000;
+            padding: 10px 20px;
+            border-top: 2px solid #ff0000;
+            color: #ff0000;
+            font-size: 0.8rem;
+            overflow: hidden;
+            white-space: nowrap;
+            z-index: 100;
+            box-shadow: 0 -5px 30px rgba(255, 0, 0, 0.15);
+        }
+
+        .status-text {
+            display: inline-block;
+            animation: marquee 8s linear infinite;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        /* Popup */
+        .fake-popup {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: #0a0000;
+            border: 2px solid #ff0000;
+            padding: 15px 20px;
+            color: #ff0000;
+            font-size: 0.85rem;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.3);
+            animation: slideIn 0.4s ease-out;
+            z-index: 1000;
+            max-width: 300px;
+            cursor: pointer;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(250px) scale(0.8); opacity: 0; }
+            to { transform: translateX(0) scale(1); opacity: 1; }
+        }
+
+        .fake-popup .close {
+            float: right;
+            margin-left: 12px;
+            cursor: pointer;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .fake-popup .close:hover {
+            color: #fff;
+        }
+
+        /* Explosion overlay */
+        .explosion-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            flex-direction: column;
+            animation: flickerFast 0.1s infinite;
+        }
+
+        .explosion-text {
+            font-size: 5rem;
+            color: #fff;
+            text-shadow: 0 0 100px #fff;
+            animation: iconPulse 0.3s infinite;
+        }
+
+        .explosion-sub {
+            font-size: 2rem;
+            color: #ffcccc;
+            margin-top: 20px;
+            animation: flickerFast 0.2s infinite;
+        }
+
+        /* Audio control floating */
+        .audio-control {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #ff0000;
+            padding: 10px 15px;
+            color: #ff0000;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .audio-control:hover {
+            background: #ff0000;
+            color: #000;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .warning-icon { font-size: 50px; }
+            .phase-title { font-size: 1rem; }
+            .message { font-size: 0.85rem; }
+            .btn { padding: 12px 20px; font-size: 0.9rem; }
+            .explosion-text { font-size: 3rem; }
+            .explosion-sub { font-size: 1.2rem; }
+            .audio-control { font-size: 0.7rem; padding: 6px 10px; }
+            .sound-visualizer { bottom: 70px; height: 30px; }
+            .sound-bar { width: 3px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Overlays -->
+    <div class="glitch-overlay"></div>
+    <div class="scanline-overlay"></div>
+
+    <!-- Matrix Background -->
+    <div class="matrix-bg" id="matrixBg">
+        <div class="matrix-col" style="animation-delay: 1.39346s; opacity: 0.298553;">エ1ヘナセコヤヲスメトユヤオメヘワヲオスソフレヘヌスエテニルネハワタヒヲネリネフ</div>
+        <div class="matrix-col" style="animation-delay: 4.8047s; opacity: 0.446026;">アネノケチハタソムウソナンルンイテヌエトヌミアナハヨユマイホモオ1ソリワトンイカ</div>
+        <div class="matrix-col" style="animation-delay: 2.51905s; opacity: 0.283261;">キヨリウホツミエケコナホヨソコケエカ0ホソヌセアヤオテウヘタクヲクラメチモカケケ</div>
+        <div class="matrix-col" style="animation-delay: 0.638502s; opacity: 0.299652;">カナンアスエツイヌツフソセリンナカネオナメミチツフウラツホホクヨヤヨヒヲエツケフ</div>
+        <div class="matrix-col" style="animation-delay: 2.06308s; opacity: 0.241788;">ハノフフミイ1ヘホフスヌツシリマフヌ0ヒリカレシヨチマヌハセラヒフヘマラリウコフ</div>
+        <div class="matrix-col" style="animation-delay: 0.329882s; opacity: 0.354925;">ソヲラコテフロフラウコモセソシホナコメフナホンモソコ1ナモユナホエン1ウキセイネ</div>
+        <div class="matrix-col" style="animation-delay: 3.60109s; opacity: 0.121645;">ヲラノヤセエカヒムトイマセシユリタホナヤコニケ1タヘニイテモテメコシロワロリラム</div>
+        <div class="matrix-col" style="animation-delay: 0.998161s; opacity: 0.311166;">ウヤセ1ハケムオヘネレルミソソソムイトネフツミセナシルニヤオネヌカホシエラクロヌ</div>
+        <div class="matrix-col" style="animation-delay: 3.88693s; opacity: 0.445633;">クノエ0ラカラセヘウロアンワナウヒ0ユナモヘミツンウツワユルムワミイカサチネクセ</div>
+        <div class="matrix-col" style="animation-delay: 1.51083s; opacity: 0.131481;">セヌミコケアンケノナムホオ1イマヒカオソシセロクチトムハコヌサフワモカケケヤトサ</div>
+        <div class="matrix-col" style="animation-delay: 2.11404s; opacity: 0.147051;">イヘルヒミキウカフキロイニルコヨチワ1ヤラリヘ1チイムナタノリヲンレノヤエハホク</div>
+        <div class="matrix-col" style="animation-delay: 2.85814s; opacity: 0.202097;">マ0ホヨクラワウレヤマヤアニワラハロキルリチネマモチサ1テユフ1セムリトメイヒハ</div>
+        <div class="matrix-col" style="animation-delay: 4.57994s; opacity: 0.232517;">マホロヲワヌヨオミヌシニヨソスヘニイモキミワニロヲンマレクロサウユホニ0オヤエヘ</div>
+        <div class="matrix-col" style="animation-delay: 2.9527s; opacity: 0.452958;">メコタクサツケトヒツホツヘワニヨハメキラムヒハオミヤンヲトテミセトテセニヤツイ0</div>
+        <div class="matrix-col" style="animation-delay: 3.74816s; opacity: 0.268364;">ヤウツイワシロミチヌミオホルコロトテミヨラサノレニヘヲナユモユヘテナチトソリハン</div>
+        <div class="matrix-col" style="animation-delay: 4.24159s; opacity: 0.248411;">シキリサンソツトヤエフ1リモ1モラ0ヒシセ0ヘミカシノリチレ1サノマスハクアンホ</div>
+        <div class="matrix-col" style="animation-delay: 2.02564s; opacity: 0.204195;">ヒワフミマモラハロウシネリツアチヌワヒタヌメウンヘ1クラホヤエメシオケミクワテオ</div>
+        <div class="matrix-col" style="animation-delay: 3.31111s; opacity: 0.380949;">ア1ユヨサソモヌ1ツキムオオチリアラカヨフラナモホニスヨヤソフマスソオキンニヲフ</div>
+        <div class="matrix-col" style="animation-delay: 0.791812s; opacity: 0.481114;">キンヒエナエルヤヘマクリヤリムヘラミヒ0ハロニカヌツコホセモタクシアアヤソユチ1</div>
+        <div class="matrix-col" style="animation-delay: 3.4436s; opacity: 0.352782;">キフリライ00トエアルツワソミネロモエロカ0ケイラニラセナハタスヨタホヨノフツヨ</div>
+        <div class="matrix-col" style="animation-delay: 2.51886s; opacity: 0.386351;">ロリタネ0ヘオレヨレミミロユナ1ソフルエンサヘセケエロニコマケヨツヤリナルアエリ</div>
+        <div class="matrix-col" style="animation-delay: 0.603692s; opacity: 0.490793;">キヘケエカミソネテンユニオユロネモシロキラヤフスモコクラマレムナサヲヒシクイニツ</div>
+        <div class="matrix-col" style="animation-delay: 0.570884s; opacity: 0.128139;">ヤニフケネソテセスサフユ1クヨモユロタワト0タハハアヲフレイソンヌトシレウイウサ</div>
+        <div class="matrix-col" style="animation-delay: 1.1646s; opacity: 0.19096;">ヌユオヤユ0ヘセレミラテエセルハハニワヤロミホテソテカケチノユヒヌイクルタケツヤ</div>
+        <div class="matrix-col" style="animation-delay: 2.80447s; opacity: 0.136835;">ネフヨ1メヌヲハチオアホタアシムニムリアシ0リンアコヨムメコヤエマヨミソノソメネ</div>
+        <div class="matrix-col" style="animation-delay: 2.23365s; opacity: 0.426357;">ワヘノリモ10サ0ン1ホ0ラコオルラサアコソニキキタトクシヌケヒロヒモツクセレネ</div>
+        <div class="matrix-col" style="animation-delay: 2.07471s; opacity: 0.431967;">イスフウヌ0ミエテワヒチオソヌモリイカケウ1フレサミオンムチヤナヘホンアコクレル</div>
+        <div class="matrix-col" style="animation-delay: 2.59615s; opacity: 0.104117;">ロラネ0メモンオセメツクキ0フエルヤ1ホタテイトフ0タワリヲヤテタフヒケアケシセ</div>
+        <div class="matrix-col" style="animation-delay: 3.2054s; opacity: 0.138822;">イセスリミホキケユラウヘニユウナネヒケハセウイフテラヤテシウヒンヒネテネソトケカ</div>
+        <div class="matrix-col" style="animation-delay: 1.1636s; opacity: 0.272288;">ホヒシチモマ1ウミニフンミキエマトフケユイケユ1モコルワタスヨクホスヤケ1リセカ</div>
+        <div class="matrix-col" style="animation-delay: 4.87879s; opacity: 0.127226;">オノウニニオヌサロワタハカヤリリマニンムソクサツトンツケソモヒアンテ1リウテエヌ</div>
+        <div class="matrix-col" style="animation-delay: 4.47302s; opacity: 0.155061;">オフキトタユクテアソカセスホミメレヲシトヲセノホ0ネカアモ1レマヒホヘセオレツナ</div>
+        <div class="matrix-col" style="animation-delay: 2.32057s; opacity: 0.236559;">ナホソモソウツモクナチマオエリコソロヨヌヌコカスロウカサテメメヤケマヨヤクツカエ</div>
+        <div class="matrix-col" style="animation-delay: 1.48285s; opacity: 0.198079;">ヨハヨタナイヒマタナ0ヒカフタマルヨフワレハミヨントタサミニニコネルイフヌロヘヌ</div>
+        <div class="matrix-col" style="animation-delay: 3.05751s; opacity: 0.295721;">ムサミマウメロヘケオオ1リハハネヘニレメオツツヤケマアトムコサヘメアヘシセロソテ</div>
+    </div>
+
+    <!-- Sound Visualizer -->
+    <div class="sound-visualizer" id="soundVisualizer"></div>
+
+    <!-- Explosion Overlay -->
+    <div class="explosion-overlay" id="explosionOverlay">
+        <div class="explosion-text">💥</div>
+        <div class="explosion-sub">☠️ SYSTEM HANCUR TOTAL!</div>
+        <div class="explosion-sub" style="font-size: 1rem; margin-top: 30px; color: #ff6666;">
+            Klik untuk restart
+        </div>
+    </div>
+
+    <!-- Main Screen -->
+    <div class="screen" id="mainScreen">
+        <div class="warning-icon" id="warningIcon">⚠️</div>
+        <h1 id="mainTitle">LOCKED BY HAMZY</h1>
+        <div class="phase-title" id="phaseTitle">🔴 FASE 1: DETEKSI</div>
+        
+        <div class="message-box">
+            <div class="message" id="messageText">
+                ⚠️ Virus mematikan terdeteksi dalam SYSTEM!<br>
+                🔍 1.234 file terinfeksi...
+            </div>
+        </div>
+        
+        <div class="phase-indicators" id="phaseIndicators">
+            <div class="phase-dot active" data-phase="0"></div>
+            <div class="phase-dot" data-phase="1"></div>
+            <div class="phase-dot" data-phase="2"></div>
+            <div class="phase-dot" data-phase="3"></div>
+            <div class="phase-dot" data-phase="4"></div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar" style="width: 5.7%;"></div>
+        </div>
+        <div class="progress-text" id="progressText">⏳ DETEKSI... 6%</div>
+        
+        <div class="btn-container">
+            <button class="btn btn-danger" id="actionBtn" onclick="handleAction()">🛡️ SCAN SYSTEM</button>
+            <button class="btn btn-safe" disabled>⛔ ABORT</button>
+        </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <span class="status-text" id="statusText">
+            ⚠️ SYSTEM DALAM BAHAYA! | Virus terdeteksi! | Segera lakukan scan!
+        </span>
+    </div>
+
+    <script>
+        // ===== AUDIO ENGINE =====
+        class VirusAudio {
+            constructor() {
+                this.ctx = null;
+                this.isPlaying = false;
+                this.audioEnabled = true;
+                this.oscillators = [];
+                this.gainNodes = [];
+                this.noiseNodes = [];
+                this.currentIntensity = 0;
+                this.maxIntensity = 1;
+                this.phase = 0;
+                this.initAudio();
+                this.createVisualizer();
+            }
+
+            initAudio() {
+                try {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                } catch(e) {
+                    console.log('Web Audio not supported');
+                    this.audioEnabled = false;
+                }
+            }
+
+            createVisualizer() {
+                const container = document.getElementById('soundVisualizer');
+                for (let i = 0; i < 30; i++) {
+                    const bar = document.createElement('div');
+                    bar.className = 'sound-bar';
+                    bar.style.animationDelay = (i * 0.05) + 's';
+                    bar.style.height = (Math.random() * 30 + 5) + 'px';
+                    container.appendChild(bar);
+                }
+            }
+
+            start() {
+                if (!this.ctx || !this.audioEnabled) return;
+                
+                try {
+                    if (this.ctx.state === 'suspended') {
+                        this.ctx.resume();
+                    }
+                    
+                    this.isPlaying = true;
+                    this.playDrone();
+                    this.playNoise();
+                    this.playGlitch();
+                    this.playAmbient();
+                    this.updateIntensity();
+                } catch(e) {
+                    console.log('Audio error:', e);
+                }
+            }
+
+            playDrone() {
+                const osc1 = this.ctx.createOscillator();
+                const gain1 = this.ctx.createGain();
+                osc1.type = 'sawtooth';
+                osc1.frequency.setValueAtTime(55, this.ctx.currentTime);
+                gain1.gain.setValueAtTime(0.15, this.ctx.currentTime);
+                osc1.connect(gain1);
+                gain1.connect(this.ctx.destination);
+                osc1.start();
+                this.oscillators.push(osc1);
+                this.gainNodes.push(gain1);
+
+                const osc2 = this.ctx.createOscillator();
+                const gain2 = this.ctx.createGain();
+                osc2.type = 'square';
+                osc2.frequency.setValueAtTime(82, this.ctx.currentTime);
+                gain2.gain.setValueAtTime(0.08, this.ctx.currentTime);
+                osc2.connect(gain2);
+                gain2.connect(this.ctx.destination);
+                osc2.start();
+                this.oscillators.push(osc2);
+                this.gainNodes.push(gain2);
+
+                const osc3 = this.ctx.createOscillator();
+                const gain3 = this.ctx.createGain();
+                osc3.type = 'sine';
+                osc3.frequency.setValueAtTime(110, this.ctx.currentTime);
+                gain3.gain.setValueAtTime(0.1, this.ctx.currentTime);
+                osc3.connect(gain3);
+                gain3.connect(this.ctx.destination);
+                osc3.start();
+                this.oscillators.push(osc3);
+                this.gainNodes.push(gain3);
+            }
+
+            playNoise() {
+                const bufferSize = 2 * this.ctx.sampleRate;
+                const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                const noise = this.ctx.createBufferSource();
+                noise.buffer = buffer;
+                const gain = this.ctx.createGain();
+                gain.gain.setValueAtTime(0.05, this.ctx.currentTime);
+                noise.connect(gain);
+                gain.connect(this.ctx.destination);
+                noise.start();
+                this.noiseNodes.push(noise);
+            }
+
+            playGlitch() {
+                // Glitch effect - will be called periodically
+                setInterval(() => {
+                    if (!this.isPlaying) return;
+                    try {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'square';
+                        osc.frequency.setValueAtTime(200 + Math.random() * 800, this.ctx.currentTime);
+                        gain.gain.setValueAtTime(0.02 + Math.random() * 0.03, this.ctx.currentTime);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start();
+                        osc.stop(this.ctx.currentTime + 0.05 + Math.random() * 0.1);
+                    } catch(e) {}
+                }, 800);
+            }
+
+            playAmbient() {
+                // Ambient horror effects
+                setInterval(() => {
+                    if (!this.isPlaying) return;
+                    try {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(50 + Math.random() * 30, this.ctx.currentTime);
+                        gain.gain.setValueAtTime(0.03 + Math.random() * 0.04, this.ctx.currentTime);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start();
+                        osc.stop(this.ctx.currentTime + 0.5 + Math.random() * 1);
+                    } catch(e) {}
+                }, 2000);
+            }
+
+            updateIntensity() {
+                setInterval(() => {
+                    if (!this.isPlaying) return;
+                    this.currentIntensity = Math.min(this.currentIntensity + 0.02, this.maxIntensity);
+                    // Update gain based on intensity
+                    this.gainNodes.forEach(g => {
+                        try {
+                            const val = 0.1 + this.currentIntensity * 0.2;
+                            g.gain.setValueAtTime(val, this.ctx.currentTime);
+                        } catch(e) {}
+                    });
+                }, 500);
+            }
+
+            stop() {
+                this.isPlaying = false;
+                this.oscillators.forEach(o => {
+                    try { o.stop(); } catch(e) {}
+                });
+                this.oscillators = [];
+                this.gainNodes = [];
+                this.noiseNodes.forEach(n => {
+                    try { n.stop(); } catch(e) {}
+                });
+                this.noiseNodes = [];
+                if (this.ctx) {
+                    try { this.ctx.suspend(); } catch(e) {}
+                }
+            }
+
+            toggle() {
+                if (this.isPlaying) {
+                    this.stop();
+                } else {
+                    this.start();
+                }
+                return this.isPlaying;
+            }
+        }
+
+        // ===== MAIN APP =====
+        const audio = new VirusAudio();
+        let isScanning = false;
+        let progress = 6;
+        let phase = 0;
+        let scanInterval = null;
+        let glitchInterval = null;
+        const phases = [
+            { title: '🔴 FASE 1: DETEKSI', message: '⚠️ Virus mematikan terdeteksi dalam system!<br>🔍 1.234 file terinfeksi...' },
+            { title: '🟠 FASE 2: ANALISIS', message: '🧬 Menganalisis struktur virus...<br>🔬 342 pola teridentifikasi' },
+            { title: '🟡 FASE 3: KARANTINA', message: '🔒 Mengisolasi file terinfeksi...<br>📦 89 file dalam karantina' },
+            { title: '🟢 FASE 4: PEMBERSIHAN', message: '🧹 Membersihkan System...<br>✅ 67 file berhasil dibersihkan' },
+            { title: '🔵 FASE 5: SELESAI', message: '✨ system bersih!<br>🛡️ 100% aman' }
+        ];
+
+        function updateUI() {
+            document.getElementById('phaseTitle').textContent = phases[phase].title;
+            document.getElementById('messageText').innerHTML = phases[phase].message;
+            document.getElementById('progressText').textContent = `⏳ ${phases[phase].title.split(':')[1].trim()}... ${Math.round(progress)}%`;
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            const dots = document.querySelectorAll('.phase-dot');
+            dots.forEach((dot, i) => {
+                dot.classList.remove('active', 'completed');
+                if (i === phase) dot.classList.add('active');
+                if (i < phase) dot.classList.add('completed');
+            });
+
+            if (phase >= 4 && progress >= 100) {
+                document.getElementById('actionBtn').textContent = '✅ SYSTEM AMAN';
+                document.getElementById('actionBtn').style.background = 'linear-gradient(135deg, #00cc00, #008800)';
+                document.getElementById('actionBtn').onclick = null;
+                document.getElementById('statusText').textContent = '✅ SYSTEM AMAN! | Scan selesai | Tidak ada ancaman';
+                if (scanInterval) {
+                    clearInterval(scanInterval);
+                    scanInterval = null;
+                }
+                // Trigger explosion effect
+                setTimeout(() => {
+                    document.getElementById('explosionOverlay').style.display = 'flex';
+                    setTimeout(() => {
+                        document.getElementById('explosionOverlay').style.display = 'none';
+                        document.getElementById('actionBtn').textContent = '🔄 RESTART SYSTEM';
+                        document.getElementById('actionBtn').style.background = 'linear-gradient(135deg, #ff0000, #cc0000)';
+                        document.getElementById('actionBtn').onclick = function() { location.reload(); };
+                    }, 3000);
+                }, 1500);
+            }
+        }
+
+        function handleAction() {
+            if (isScanning) return;
+            if (phase >= 4 && progress >= 100) return;
+
+            isScanning = true;
+            document.getElementById('actionBtn').textContent = '⏳ SCANNING...';
+            document.getElementById('actionBtn').disabled = true;
+            
+            if (!audio.isPlaying) {
+                audio.start();
+            }
+
+            let speed = 0.5 + Math.random() * 0.5;
+            
+            scanInterval = setInterval(() => {
+                progress += speed + Math.random() * 2;
+                if (progress >= 100) {
+                    progress = 100;
+                    if (phase < 4) {
+                        phase++;
+                        progress = 0;
+                        if (phase < 4) {
+                            updateUI();
+                            return;
+                        }
+                    }
+                    if (phase >= 4 && progress >= 100) {
+                        updateUI();
+                        clearInterval(scanInterval);
+                        scanInterval = null;
+                        isScanning = false;
+                        document.getElementById('actionBtn').disabled = false;
+                        return;
+                    }
+                }
+                updateUI();
+                
+                // Random glitch effects during scan
+                if (Math.random() < 0.15) {
+                    const screen = document.getElementById('mainScreen');
+                    screen.style.animation = 'shakeIntense 0.3s';
+                    setTimeout(() => screen.style.animation = '', 300);
+                }
+                
+                // Random status updates
+                if (Math.random() < 0.08) {
+                    const statuses = [
+                        '⚠️ Virus terdeteksi!',
+                        '🔍 Scanning file...',
+                        '🧬 Analisis malware...',
+                        '🔒 Karantina aktif',
+                        '🧹 Pembersihan System...'
+                    ];
+                    document.getElementById('statusText').textContent = statuses[phase] || '🔄 Memproses...';
+                }
+                
+            }, 400);
+
+            // Glitch visual effects
+            glitchInterval = setInterval(() => {
+                if (Math.random() < 0.3) {
+                    const title = document.getElementById('mainTitle');
+                    title.style.animation = 'none';
+                    setTimeout(() => title.style.animation = 'textGlitch 0.3s infinite', 50);
+                }
+            }, 2000);
+        }
+
+        // Auto-start scan after 2 seconds
+        setTimeout(() => {
+            if (!isScanning) {
+                handleAction();
+            }
+        }, 2000);
+
+        // Audio control button
+        const audioBtn = document.createElement('div');
+        audioBtn.className = 'audio-control';
+        audioBtn.id = 'audioControl';
+        audioBtn.innerHTML = '🔊 SOUND ON';
+        audioBtn.onclick = function() {
+            const isPlaying = audio.toggle();
+            this.innerHTML = isPlaying ? '🔊 SOUND ON' : '🔇 SOUND OFF';
+        };
+        document.body.appendChild(audioBtn);
+
+        // Fake popup
+        const popup = document.createElement('div');
+        popup.className = 'fake-popup';
+        popup.id = 'fakePopup';
+        popup.innerHTML = `
+            <span class="close" onclick="this.parentElement.style.display='none'">✕</span>
+            <strong>⚠️ Peringatan!</strong><br>
+            System mendeteksi aktivitas mencurigakan.<br>
+            <small style="color: #666;">Klik untuk detail</small>
+        `;
+        popup.onclick = function() {
+            this.innerHTML = `
+                <span class="close" onclick="this.parentElement.style.display='none'">✕</span>
+                <strong>🔍 Detail Ancaman</strong><br>
+                IP: 192.168.1.${Math.floor(Math.random()*255)}<br>
+                Port: ${Math.floor(Math.random()*65535)}<br>
+                <small style="color: #666;">Ancaman tingkat tinggi</small>
+            `;
+        };
+        document.body.appendChild(popup);
+    </script>
+</body>
+</html>
